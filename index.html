@@ -1,0 +1,5378 @@
+Você disse:
+
+sim em apenas um codigo html
+
+O ChatGPT disse:
+Sim. Abaixo está um único index.html, com HTML, CSS e JavaScript no mesmo arquivo. Ele já vem com usuários de demonstração e funcionalidades de feed, publicação, curtidas, comentários, seguir, perfil, foto de perfil, pesquisa, stories, notificações, mensagens, salvar posts e tema escuro.
+
+Salve todo o conteúdo abaixo como index.html e abra no VS Code/navegador. Não precisa criar outros arquivos.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Ista Clone</title>
+
+<style>
+/* =========================================================
+   ISTA CLONE
+   Tudo neste arquivo: HTML + CSS + JavaScript
+   ========================================================= */
+
+:root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #737373;
+    --border: #dbdbdb;
+    --primary: #0095f6;
+    --danger: #ed4956;
+    --hover: #f5f5f5;
+    --sidebar: #ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+body.dark {
+    --bg: #000000;
+    --card: #121212;
+    --text: #f5f5f5;
+    --muted: #a8a8a8;
+    --border: #363636;
+    --hover: #1c1c1c;
+    --sidebar: #000000;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 10% 20%, #ffd60055, transparent 30%),
+        radial-gradient(circle at 90% 10%, #ff006a44, transparent 30%),
+        radial-gradient(circle at 50% 90%, #833ab455, transparent 35%),
+        #fafafa;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 38px 35px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    font-size: 38px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    background:
+        linear-gradient(
+            45deg,
+            #feda75,
+            #fa7e1e,
+            #d62976,
+            #962fbf,
+            #4f5bd5
+        );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.auth-input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 13px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.auth-input:focus {
+    border-color: #999;
+}
+
+.primary-button {
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--primary);
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.primary-button:hover {
+    opacity: .9;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* =========================================================
+   APP HEADER
+   ========================================================= */
+
+.app-header {
+    height: 64px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1180px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.header-logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    background:
+        linear-gradient(
+            45deg,
+            #feda75,
+            #fa7e1e,
+            #d62976,
+            #962fbf,
+            #4f5bd5
+        );
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 270px;
+}
+
+.search-input {
+    width: 100%;
+    height: 38px;
+    border: none;
+    outline: none;
+    border-radius: 9px;
+    background: var(--hover);
+    padding: 0 15px 0 38px;
+    color: var(--text);
+}
+
+.search-icon {
+    position: absolute;
+    left: 13px;
+    top: 9px;
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.header-button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-radius: 50%;
+    font-size: 23px;
+    position: relative;
+}
+
+.header-button:hover {
+    background: var(--hover);
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--danger);
+    border-radius: 50%;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    border: 2px solid var(--card);
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.app {
+    min-height: 100vh;
+    padding-top: 64px;
+}
+
+.main-layout {
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 650px 300px;
+    justify-content: center;
+    gap: 45px;
+    padding: 25px 20px 80px;
+}
+
+.feed-column {
+    width: 100%;
+}
+
+.right-column {
+    position: sticky;
+    top: 89px;
+    height: fit-content;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 10px 0 27px;
+}
+
+.profile-mini-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-mini-name {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-mini-username {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.profile-mini-action {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sidebar-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sidebar-title span:first-child {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.sidebar-title button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.suggestion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.suggestion-username {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.suggestion-name {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.follow-button {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sidebar-footer {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 35px;
+}
+
+/* =========================================================
+   AVATARS
+   ========================================================= */
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.avatar-small {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+}
+
+.avatar-large {
+    width: 150px;
+    height: 150px;
+}
+
+.avatar-story {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 3px;
+    background:
+        linear-gradient(
+            45deg,
+            #feda75,
+            #fa7e1e,
+            #d62976,
+            #962fbf,
+            #4f5bd5
+        );
+}
+
+/* =========================================================
+   STORIES
+   ========================================================= */
+
+.stories-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.stories-container {
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.stories-container::-webkit-scrollbar {
+    display: none;
+}
+
+.story {
+    width: 72px;
+    min-width: 72px;
+    text-align: center;
+}
+
+.story-name {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   CREATE POST
+   ========================================================= */
+
+.create-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.create-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.create-input {
+    flex: 1;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 0 17px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.create-tools {
+    display: flex;
+    gap: 5px;
+    margin-top: 13px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.create-tool {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 8px;
+}
+
+.create-tool:hover {
+    background: var(--hover);
+}
+
+/* =========================================================
+   POST
+   ========================================================= */
+
+.post {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.post-header {
+    height: 58px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.post-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-username {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-location {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.post-more {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.post-image-container {
+    width: 100%;
+    background: #111;
+}
+
+.post-image {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.post-video {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.post-content {
+    padding: 10px 14px 15px;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 7px;
+}
+
+.post-action {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+    border-radius: 50%;
+}
+
+.post-action:hover {
+    background: var(--hover);
+}
+
+.post-action.liked {
+    color: var(--danger);
+}
+
+.post-action.saved {
+    color: var(--text);
+}
+
+.post-action-share {
+    margin-left: auto;
+}
+
+.likes-count {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 5px 0 8px;
+}
+
+.caption {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.caption-user {
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.view-comments {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.comments-list {
+    margin-top: 3px;
+}
+
+.comment {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 5px 0;
+}
+
+.comment-user {
+    font-weight: 700;
+}
+
+.comment-actions {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.comment-form {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    margin: 10px -14px -15px;
+    padding: 8px 14px;
+}
+
+.comment-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    min-width: 0;
+}
+
+.comment-submit {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+.profile-page {
+    max-width: 900px;
+    margin: auto;
+}
+
+.profile-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.profile-header {
+    display: flex;
+    gap: 45px;
+    align-items: center;
+}
+
+.profile-photo-wrapper {
+    position: relative;
+}
+
+.profile-photo-wrapper .edit-photo {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    background: var(--primary);
+    color: #fff;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.profile-line h2 {
+    font-size: 23px;
+}
+
+.profile-button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 17px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.profile-button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 17px;
+}
+
+.profile-stat {
+    font-size: 15px;
+}
+
+.profile-stat strong {
+    font-weight: 800;
+}
+
+.profile-bio {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.profile-grid-item {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    background: #ddd;
+    cursor: pointer;
+}
+
+.profile-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0;
+    transition: .2s;
+    font-weight: 700;
+}
+
+.profile-grid-item:hover .profile-grid-overlay {
+    opacity: 1;
+}
+
+/* =========================================================
+   EXPLORE
+   ========================================================= */
+
+.page-title {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.explore-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.explore-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.explore-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+}
+
+.explore-item:hover .explore-overlay {
+    opacity: 1;
+}
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+.notification-page {
+    max-width: 650px;
+    margin: auto;
+}
+
+.notification-item {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+.notification-time {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+
+.messages-page {
+    max-width: 900px;
+    height: calc(100vh - 110px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.message-users {
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+.message-users-title {
+    padding: 20px;
+    font-weight: 800;
+}
+
+.message-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+}
+
+.message-user:hover {
+    background: var(--hover);
+}
+
+.message-chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-header {
+    height: 65px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.chat-bubble {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.chat-bubble.me {
+    margin-left: auto;
+    background: var(--primary);
+    color: #fff;
+}
+
+.chat-bubble.them {
+    background: var(--hover);
+}
+
+.chat-input-row {
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+}
+
+.chat-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 10px 15px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.chat-send {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.modal.large {
+    max-width: 800px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-close {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: var(--hover);
+    color: var(--text);
+    font-size: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 11px;
+    outline: none;
+}
+
+.form-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.modal-button {
+    width: 100%;
+    min-height: 43px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast-container {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.toast {
+    background: #222;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 9px;
+    box-shadow: var(--shadow);
+    margin-top: 8px;
+    animation: toastIn .25s ease;
+}
+
+@keyframes toastIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.mobile-nav button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 23px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .main-layout {
+        grid-template-columns: minmax(0, 650px);
+    }
+
+    .right-column {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .app-header {
+        height: 56px;
+    }
+
+    .app {
+        padding-top: 56px;
+        padding-bottom: 60px;
+    }
+
+    .header-inner {
+        padding: 0 12px;
+    }
+
+    .header-logo {
+        font-size: 21px;
+    }
+
+    .search-wrapper {
+        width: 150px;
+    }
+
+    .header-actions {
+        display: none;
+    }
+
+    .main-layout {
+        padding: 10px 0 70px;
+    }
+
+    .stories-card,
+    .post,
+    .create-card {
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+    }
+
+    .profile-card {
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+        padding: 20px 15px;
+    }
+
+    .profile-header {
+        gap: 20px;
+    }
+
+    .avatar-large {
+        width: 85px;
+        height: 85px;
+    }
+
+    .profile-line h2 {
+        font-size: 18px;
+    }
+
+    .profile-stats {
+        gap: 15px;
+    }
+
+    .mobile-nav {
+        display: flex;
+    }
+
+    .messages-page {
+        height: calc(100vh - 130px);
+        margin: 10px;
+        grid-template-columns: 80px 1fr;
+    }
+
+    .message-users-title,
+    .message-user-info {
+        display: none;
+    }
+
+    .message-user {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .explore-grid {
+        gap: 2px;
+    }
+}
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.loading {
+    padding: 50px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =======================================================
+     AUTH
+     ======================================================= -->
+
+<section id="authScreen" class="auth-screen">
+
+    <div id="loginBox" class="auth-card">
+
+        <h1 class="brand">Ista Clone</h1>
+
+        <p class="auth-subtitle">
+            Entre para ver fotos e conversar com seus amigos.
+        </p>
+
+        <input
+            id="loginUsername"
+            class="auth-input"
+            type="text"
+            placeholder="Nome de usuário"
+        >
+
+        <input
+            id="loginPassword"
+            class="auth-input"
+            type="password"
+            placeholder="Senha"
+        >
+
+        <button
+            class="primary-button"
+            onclick="login()"
+        >
+            Entrar
+        </button>
+
+        <div class="auth-divider">
+            OU
+        </div>
+
+        <p class="auth-switch">
+            Não tem uma conta?
+            <button onclick="showRegister()">
+                Cadastre-se
+            </button>
+        </p>
+
+        <div style="margin-top:25px;text-align:center;color:#999;font-size:11px">
+            Usuário de teste: <b>ana</b><br>
+            Senha: <b>123456</b>
+        </div>
+
+    </div>
+
+
+    <div id="registerBox" class="auth-card hidden">
+
+        <h1 class="brand">Ista Clone</h1>
+
+        <p class="auth-subtitle">
+            Crie sua conta gratuitamente.
+        </p>
+
+        <input
+            id="registerName"
+            class="auth-input"
+            type="text"
+            placeholder="Nome completo"
+        >
+
+        <input
+            id="registerUsername"
+            class="auth-input"
+            type="text"
+            placeholder="Nome de usuário"
+        >
+
+        <input
+            id="registerPassword"
+            class="auth-input"
+            type="password"
+            placeholder="Senha"
+        >
+
+        <button
+            class="primary-button"
+            onclick="register()"
+        >
+            Criar conta
+        </button>
+
+        <div class="auth-divider">
+            OU
+        </div>
+
+        <p class="auth-switch">
+            Já possui uma conta?
+            <button onclick="showLogin()">
+                Entrar
+            </button>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     APPLICATION
+     ======================================================= -->
+
+<div id="app" class="hidden">
+
+    <!-- HEADER -->
+
+    <header class="app-header">
+
+        <div class="header-inner">
+
+            <div
+                class="header-logo"
+                onclick="navigate('home')"
+                style="cursor:pointer"
+            >
+                Ista Clone
+            </div>
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    id="globalSearch"
+                    class="search-input"
+                    type="text"
+                    placeholder="Pesquisar"
+                    oninput="searchUsers(this.value)"
+                >
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="header-button"
+                    onclick="navigate('home')"
+                    title="Início"
+                >
+                    🏠
+                </button>
+
+                <button
+                    class="header-button"
+                    onclick="openCreateModal()"
+                    title="Criar"
+                >
+                    ➕
+                </button>
+
+                <button
+                    class="header-button"
+                    onclick="navigate('explore')"
+                    title="Explorar"
+                >
+                    🧭
+                </button>
+
+                <button
+                    class="header-button"
+                    onclick="navigate('messages')"
+                    title="Mensagens"
+                >
+                    💬
+                </button>
+
+                <button
+                    class="header-button"
+                    onclick="navigate('notifications')"
+                    title="Notificações"
+                >
+                    ❤️
+                    <span
+                        id="notificationDot"
+                        class="notification-dot"
+                    ></span>
+                </button>
+
+                <button
+                    class="header-button"
+                    onclick="navigate('profile')"
+                    title="Perfil"
+                >
+                    👤
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main id="mainContent" class="app">
+
+    </main>
+
+
+    <!-- MOBILE NAV -->
+
+    <nav class="mobile-nav">
+
+        <button onclick="navigate('home')">
+            🏠
+        </button>
+
+        <button onclick="navigate('explore')">
+            🔍
+        </button>
+
+        <button onclick="openCreateModal()">
+            ➕
+        </button>
+
+        <button onclick="navigate('notifications')">
+            ❤️
+        </button>
+
+        <button onclick="navigate('profile')">
+            👤
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- =======================================================
+     MODAL
+     ======================================================= -->
+
+<div
+    id="modalBackdrop"
+    class="modal-backdrop hidden"
+    onclick="closeModalOutside(event)"
+>
+
+    <div
+        id="modalContent"
+        class="modal"
+    >
+    </div>
+
+</div>
+
+
+<!-- =======================================================
+     TOAST
+     ======================================================= -->
+
+<div
+    id="toastContainer"
+    class="toast-container"
+></div>
+
+
+<script>
+/* =========================================================
+   ISTA CLONE - JAVASCRIPT
+   ========================================================= */
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "ista_clone_complete_v1";
+
+let state = {
+    currentUserId: null,
+    users: [],
+    posts: [],
+    notifications: [],
+    messages: {},
+    savedPosts: [],
+    theme: "light"
+};
+
+let activeChatUserId = null;
+
+
+/* =========================================================
+   IMAGE DATA
+   ========================================================= */
+
+const avatars = [
+    "https://i.pravatar.cc/300?img=12",
+    "https://i.pravatar.cc/300?img=32",
+    "https://i.pravatar.cc/300?img=47",
+    "https://i.pravatar.cc/300?img=56",
+    "https://i.pravatar.cc/300?img=44",
+    "https://i.pravatar.cc/300?img=49",
+    "https://i.pravatar.cc/300?img=5",
+    "https://i.pravatar.cc/300?img=13",
+    "https://i.pravatar.cc/300?img=15",
+    "https://i.pravatar.cc/300?img=20"
+];
+
+const photos = [
+    "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1000",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
+    "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1000",
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000",
+    "https://images.unsplash.com/photo-1511497584788-876760111969?w=1000",
+    "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1000",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
+    "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1000",
+    "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000",
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000",
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1000",
+    "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1100",
+    "https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=1000",
+    "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=1000"
+];
+
+
+/* =========================================================
+   INITIAL DATA
+   ========================================================= */
+
+function createInitialData() {
+
+    return {
+
+        currentUserId: null,
+
+        users: [
+
+            {
+                id: 1,
+                name: "Ana Silva",
+                username: "ana",
+                password: "123456",
+                bio: "Fotografia • Viagens • Café ☕",
+                avatar: avatars[0],
+                followers: [2,3,4],
+                following: [2,3],
+                verified: true
+            },
+
+            {
+                id: 2,
+                name: "Lucas Santos",
+                username: "lucas",
+                password: "123456",
+                bio: "Vivendo um dia de cada vez 🌊",
+                avatar: avatars[1],
+                followers: [1,3],
+                following: [1,4],
+                verified: false
+            },
+
+            {
+                id: 3,
+                name: "Julia Costa",
+                username: "julia",
+                password: "123456",
+                bio: "Designer e criadora 🎨",
+                avatar: avatars[2],
+                followers: [1,4],
+                following: [1],
+                verified: true
+            },
+
+            {
+                id: 4,
+                name: "Pedro Lima",
+                username: "pedro",
+                password: "123456",
+                bio: "Aventura e natureza 🏔️",
+                avatar: avatars[3],
+                followers: [1],
+                following: [2,3],
+                verified: false
+            },
+
+            {
+                id: 5,
+                name: "Mariana Alves",
+                username: "mariana",
+                password: "123456",
+                bio: "Food lover 🍕",
+                avatar: avatars[4],
+                followers: [],
+                following: [1],
+                verified: false
+            },
+
+            {
+                id: 6,
+                name: "Rafael Oliveira",
+                username: "rafael",
+                password: "123456",
+                bio: "Música e tecnologia 🎧",
+                avatar: avatars[5],
+                followers: [],
+                following: [2],
+                verified: false
+            },
+
+            {
+                id: 7,
+                name: "Beatriz Souza",
+                username: "bia",
+                password: "123456",
+                bio: "Books, coffee and sunsets 📚",
+                avatar: avatars[6],
+                followers: [],
+                following: [3],
+                verified: false
+            },
+
+            {
+                id: 8,
+                name: "Gabriel Rocha",
+                username: "gabriel",
+                password: "123456",
+                bio: "Programador 💻",
+                avatar: avatars[7],
+                followers: [],
+                following: [],
+                verified: false
+            }
+
+        ],
+
+        posts: [
+
+            {
+                id: 101,
+                userId: 1,
+                image: photos[0],
+                caption: "Um dia incrível! 🌅",
+                location: "Rio de Janeiro",
+                likes: [2,3,4],
+                comments: [
+                    {
+                        id: 1,
+                        userId: 2,
+                        text: "Que foto maravilhosa!"
+                    },
+                    {
+                        id: 2,
+                        userId: 3,
+                        text: "Amei ❤️"
+                    }
+                ],
+                timestamp: Date.now() - 1000000,
+                saved: false
+            },
+
+            {
+                id: 102,
+                userId: 2,
+                image: photos[1],
+                caption: "Curtindo o verão ☀️",
+                location: "Praia",
+                likes: [1,3],
+                comments: [
+                    {
+                        id: 3,
+                        userId: 3,
+                        text: "Que lugar lindo!"
+                    }
+                ],
+                timestamp: Date.now() - 2000000,
+                saved: false
+            },
+
+            {
+                id: 103,
+                userId: 3,
+                image: photos[2],
+                caption: "Natureza 💚",
+                location: "Serra",
+                likes: [1,4],
+                comments: [],
+                timestamp: Date.now() - 3000000,
+                saved: false
+            },
+
+            {
+                id: 104,
+                userId: 4,
+                image: photos[3],
+                caption: "A melhor vista é aquela que você conquista. 🏔️",
+                location: "Montanhas",
+                likes: [1,2,3],
+                comments: [],
+                timestamp: Date.now() - 4000000,
+                saved: false
+            },
+
+            {
+                id: 105,
+                userId: 5,
+                image: photos[4],
+                caption: "Domingo perfeito!",
+                location: "Interior",
+                likes: [1],
+                comments: [],
+                timestamp: Date.now() - 5000000,
+                saved: false
+            },
+
+            {
+                id: 106,
+                userId: 6,
+                image: photos[5],
+                caption: "Respirando ar puro 🌲",
+                location: "Floresta",
+                likes: [2,3],
+                comments: [],
+                timestamp: Date.now() - 6000000,
+                saved: false
+            },
+
+            {
+                id: 107,
+                userId: 7,
+                image: photos[6],
+                caption: "Fim de tarde.",
+                location: "São Paulo",
+                likes: [1,2,4],
+                comments: [],
+                timestamp: Date.now() - 7000000,
+                saved: false
+            },
+
+            {
+                id: 108,
+                userId: 8,
+                image: photos[7],
+                caption: "Explorando novos lugares.",
+                location: "Natureza",
+                likes: [3],
+                comments: [],
+                timestamp: Date.now() - 8000000,
+                saved: false
+            }
+
+        ],
+
+        notifications: [
+
+            {
+                id: 1,
+                userId: 1,
+                actorId: 2,
+                type: "like",
+                postId: 101,
+                timestamp: Date.now() - 300000
+            },
+
+            {
+                id: 2,
+                userId: 1,
+                actorId: 3,
+                type: "follow",
+                timestamp: Date.now() - 600000
+            },
+
+            {
+                id: 3,
+                userId: 1,
+                actorId: 4,
+                type: "comment",
+                postId: 101,
+                timestamp: Date.now() - 900000
+            }
+
+        ],
+
+        messages: {
+
+            "1-2": [
+                {
+                    from: 2,
+                    text: "Oi Ana! Tudo bem?",
+                    timestamp: Date.now() - 500000
+                },
+                {
+                    from: 1,
+                    text: "Oi! Tudo ótimo 😊",
+                    timestamp: Date.now() - 400000
+                }
+            ],
+
+            "1-3": [
+                {
+                    from: 3,
+                    text: "Adorei sua última publicação!",
+                    timestamp: Date.now() - 300000
+                }
+            ]
+
+        },
+
+        savedPosts: [],
+
+        theme: "light"
+    };
+}
+
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+
+function loadState() {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+        try {
+
+            state = JSON.parse(saved);
+
+        } catch (error) {
+
+            state = createInitialData();
+
+        }
+
+    } else {
+
+        state = createInitialData();
+
+    }
+
+}
+
+
+function saveState() {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(state)
+    );
+
+}
+
+
+/* =========================================================
+   USER HELPERS
+   ========================================================= */
+
+function getCurrentUser() {
+
+    return state.users.find(
+        user => user.id === state.currentUserId
+    );
+
+}
+
+
+function getUser(id) {
+
+    return state.users.find(
+        user => user.id === id
+    );
+
+}
+
+
+function getPost(id) {
+
+    return state.posts.find(
+        post => post.id === id
+    );
+
+}
+
+
+function isFollowing(userId) {
+
+    const me = getCurrentUser();
+
+    if (!me) return false;
+
+    return me.following.includes(userId);
+
+}
+
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+
+function showRegister() {
+
+    $("loginBox").classList.add("hidden");
+    $("registerBox").classList.remove("hidden");
+
+}
+
+
+function showLogin() {
+
+    $("registerBox").classList.add("hidden");
+    $("loginBox").classList.remove("hidden");
+
+}
+
+
+function register() {
+
+    const name =
+        $("registerName").value.trim();
+
+    const username =
+        $("registerUsername").value.trim().toLowerCase();
+
+    const password =
+        $("registerPassword").value;
+
+    if (!name || !username || !password) {
+
+        toast("Preencha todos os campos.");
+
+        return;
+
+    }
+
+    if (username.length < 3) {
+
+        toast("O usuário precisa ter pelo menos 3 caracteres.");
+
+        return;
+
+    }
+
+    if (
+        state.users.some(
+            user => user.username === username
+        )
+    ) {
+
+        toast("Esse nome de usuário já existe.");
+
+        return;
+
+    }
+
+    const newUser = {
+
+        id: Date.now(),
+
+        name,
+
+        username,
+
+        password,
+
+        bio: "Olá! Estou usando o Ista Clone.",
+
+        avatar: avatars[
+            Math.floor(
+                Math.random() * avatars.length
+            )
+        ],
+
+        followers: [],
+
+        following: [],
+
+        verified: false
+
+    };
+
+    state.users.push(newUser);
+
+    state.currentUserId = newUser.id;
+
+    saveState();
+
+    $("registerName").value = "";
+    $("registerUsername").value = "";
+    $("registerPassword").value = "";
+
+    startApp();
+
+    toast("Conta criada com sucesso!");
+
+}
+
+
+function login() {
+
+    const username =
+        $("loginUsername").value.trim().toLowerCase();
+
+    const password =
+        $("loginPassword").value;
+
+    const user = state.users.find(
+        item =>
+            item.username === username &&
+            item.password === password
+    );
+
+    if (!user) {
+
+        toast("Usuário ou senha incorretos.");
+
+        return;
+
+    }
+
+    state.currentUserId = user.id;
+
+    saveState();
+
+    startApp();
+
+}
+
+
+function logout() {
+
+    state.currentUserId = null;
+
+    saveState();
+
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+
+    showLogin();
+
+}
+
+
+/* =========================================================
+   START
+   ========================================================= */
+
+function startApp() {
+
+    $("authScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    applyTheme();
+
+    navigate("home");
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function navigate(page, params = {}) {
+
+    if (!state.currentUserId) return;
+
+    const main = $("mainContent");
+
+    if (page === "home") {
+
+        renderHome();
+
+    } else if (page === "explore") {
+
+        renderExplore();
+
+    } else if (page === "profile") {
+
+        renderProfile(
+            state.currentUserId
+        );
+
+    } else if (page === "user") {
+
+        renderProfile(
+            params.userId
+        );
+
+    } else if (page === "notifications") {
+
+        renderNotifications();
+
+    } else if (page === "messages") {
+
+        renderMessages();
+
+    } else if (page === "saved") {
+
+        renderSaved();
+
+    } else if (page === "settings") {
+
+        renderSettings();
+
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   HOME
+   ========================================================= */
+
+function renderHome() {
+
+    const me = getCurrentUser();
+
+    const posts = [...state.posts]
+        .sort(
+            (a,b) =>
+                b.timestamp - a.timestamp
+        );
+
+    $("mainContent").innerHTML = `
+
+        <div class="main-layout">
+
+            <section class="feed-column">
+
+                <div class="stories-card">
+
+                    <div
+                        id="storiesContainer"
+                        class="stories-container"
+                    ></div>
+
+                </div>
+
+                <div class="create-card">
+
+                    <div class="create-row">
+
+                        <img
+                            class="avatar"
+                            src="${escapeAttr(me.avatar)}"
+                        >
+
+                        <button
+                            class="create-input"
+                            onclick="openCreateModal()"
+                            style="
+                                text-align:left;
+                                cursor:pointer;
+                                color:var(--muted);
+                                background:var(--bg);
+                                border:1px solid var(--border);
+                            "
+                        >
+                            O que você está pensando?
+                        </button>
+
+                    </div>
+
+                    <div class="create-tools">
+
+                        <button
+                            class="create-tool"
+                            onclick="openCreateModal('photo')"
+                        >
+                            📷 Foto
+                        </button>
+
+                        <button
+                            class="create-tool"
+                            onclick="openCreateModal('video')"
+                        >
+                            🎥 Vídeo
+                        </button>
+
+                        <button
+                            class="create-tool"
+                            onclick="openCreateModal('text')"
+                        >
+                            ✍️ Texto
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="homeFeed">
+
+                    ${
+                        posts.length
+                        ? posts.map(renderPost).join("")
+                        : renderEmpty(
+                            "📷",
+                            "Nenhuma publicação ainda."
+                        )
+                    }
+
+                </div>
+
+            </section>
+
+
+            ${renderSidebar()}
+
+        </div>
+
+    `;
+
+    renderStories();
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+function renderSidebar() {
+
+    const me = getCurrentUser();
+
+    const suggestions =
+        state.users
+            .filter(
+                user =>
+                    user.id !== me.id &&
+                    !me.following.includes(user.id)
+            )
+            .slice(0,5);
+
+    return `
+
+        <aside class="right-column">
+
+            <div class="profile-mini">
+
+                <img
+                    class="avatar"
+                    src="${escapeAttr(me.avatar)}"
+                    onclick="navigate('profile')"
+                    style="cursor:pointer"
+                >
+
+                <div class="profile-mini-info">
+
+                    <div class="profile-mini-name">
+                        ${escapeHTML(me.name)}
+                    </div>
+
+                    <div class="profile-mini-username">
+                        @${escapeHTML(me.username)}
+                    </div>
+
+                </div>
+
+                <button
+                    class="profile-mini-action"
+                    onclick="navigate('profile')"
+                >
+                    Perfil
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-title">
+
+                <span>
+                    Sugestões para você
+                </span>
+
+                <button
+                    onclick="navigate('explore')"
+                >
+                    Ver tudo
+                </button>
+
+            </div>
+
+
+            ${
+                suggestions.map(user => `
+
+                    <div class="suggestion">
+
+                        <img
+                            class="avatar-small"
+                            src="${escapeAttr(user.avatar)}"
+                            onclick="navigate('user',{userId:${user.id}})"
+                            style="cursor:pointer"
+                        >
+
+                        <div
+                            class="suggestion-info"
+                            onclick="navigate('user',{userId:${user.id}})"
+                            style="cursor:pointer"
+                        >
+
+                            <div class="suggestion-username">
+                                ${escapeHTML(user.username)}
+                            </div>
+
+                            <div class="suggestion-name">
+                                ${escapeHTML(user.name)}
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="follow-button"
+                            onclick="toggleFollow(${user.id})"
+                        >
+                            Seguir
+                        </button>
+
+                    </div>
+
+                `).join("")
+            }
+
+
+            <div class="sidebar-footer">
+
+                Sobre · Ajuda · Imprensa · API ·
+                Privacidade · Termos · Localizações<br>
+                Idioma · Meta Verified<br><br>
+
+                © 2026 Ista Clone
+
+            </div>
+
+        </aside>
+
+    `;
+
+}
+
+
+/* =========================================================
+   STORIES
+   ========================================================= */
+
+function renderStories() {
+
+    const container =
+        $("storiesContainer");
+
+    if (!container) return;
+
+    const users = [
+        getCurrentUser(),
+        ...state.users.filter(
+            user =>
+                user.id !== state.currentUserId
+        )
+    ];
+
+    container.innerHTML = users
+        .slice(0,10)
+        .map(user => `
+
+            <div
+                class="story"
+                onclick="openStory(${user.id})"
+                style="cursor:pointer"
+            >
+
+                <img
+                    class="avatar-story"
+                    src="${escapeAttr(user.avatar)}"
+                >
+
+                <span class="story-name">
+                    ${
+                        user.id === state.currentUserId
+                        ? "Seu story"
+                        : escapeHTML(user.username)
+                    }
+                </span>
+
+            </div>
+
+        `)
+        .join("");
+
+}
+
+
+/* =========================================================
+   POST RENDER
+   ========================================================= */
+
+function renderPost(post) {
+
+    const user =
+        getUser(post.userId);
+
+    const me =
+        getCurrentUser();
+
+    const liked =
+        post.likes.includes(me.id);
+
+    const saved =
+        state.savedPosts.includes(post.id);
+
+    const comments =
+        post.comments || [];
+
+    const visibleComments =
+        comments.slice(-3);
+
+    return `
+
+        <article
+            class="post"
+            id="post-${post.id}"
+        >
+
+            <div class="post-header">
+
+                <img
+                    class="avatar"
+                    src="${escapeAttr(user.avatar)}"
+                    onclick="navigate('user',{userId:${user.id}})"
+                    style="cursor:pointer"
+                >
+
+                <div
+                    class="post-user"
+                    onclick="navigate('user',{userId:${user.id}})"
+                    style="cursor:pointer"
+                >
+
+                    <div class="post-username">
+
+                        ${escapeHTML(user.username)}
+
+                        ${
+                            user.verified
+                            ? " ✓"
+                            : ""
+                        }
+
+                    </div>
+
+                    ${
+                        post.location
+                        ? `
+                            <div class="post-location">
+                                ${escapeHTML(post.location)}
+                            </div>
+                        `
+                        : ""
+                    }
+
+                </div>
+
+                <button
+                    class="post-more"
+                    onclick="openPostMenu(${post.id})"
+                >
+                    ⋯
+                </button>
+
+            </div>
+
+
+            <div class="post-image-container">
+
+                ${
+                    post.type === "video"
+                    ? `
+                        <video
+                            class="post-video"
+                            controls
+                            src="${escapeAttr(post.image)}"
+                        ></video>
+                    `
+                    : `
+                        <img
+                            class="post-image"
+                            src="${escapeAttr(post.image)}"
+                            alt="Publicação"
+                            loading="lazy"
+                            onerror="this.style.display='none'"
+                        >
+                    `
+                }
+
+            </div>
+
+
+            <div class="post-content">
+
+                <div class="post-actions">
+
+                    <button
+                        class="
+                            post-action
+                            ${liked ? "liked" : ""}
+                        "
+                        onclick="toggleLike(${post.id})"
+                        title="Curtir"
+                    >
+                        ${liked ? "♥" : "♡"}
+                    </button>
+
+                    <button
+                        class="post-action"
+                        onclick="focusComment(${post.id})"
+                        title="Comentar"
+                    >
+                        💬
+                    </button>
+
+                    <button
+                        class="post-action"
+                        onclick="sharePost(${post.id})"
+                        title="Compartilhar"
+                    >
+                        ➤
+                    </button>
+
+                    <button
+                        class="
+                            post-action
+                            post-action-share
+                            ${saved ? "saved" : ""}
+                        "
+                        onclick="toggleSave(${post.id})"
+                        title="Salvar"
+                    >
+                        ${saved ? "🔖" : "🔖"}
+                    </button>
+
+                </div>
+
+
+                <div class="likes-count">
+
+                    ${
+                        post.likes.length
+                    }
+                    ${
+                        post.likes.length === 1
+                        ? "curtida"
+                        : "curtidas"
+                    }
+
+                </div>
+
+
+                <div class="caption">
+
+                    <span class="caption-user">
+                        ${escapeHTML(user.username)}
+                    </span>
+
+                    ${escapeHTML(post.caption || "")}
+
+                </div>
+
+
+                ${
+                    comments.length > 3
+                    ? `
+                        <button
+                            class="view-comments"
+                            onclick="openComments(${post.id})"
+                        >
+                            Ver todos os ${comments.length} comentários
+                        </button>
+                    `
+                    : ""
+                }
+
+
+                <div class="comments-list">
+
+                    ${
+                        visibleComments
+                            .map(renderComment)
+                            .join("")
+                    }
+
+                </div>
+
+
+                <form
+                    class="comment-form"
+                    onsubmit="addComment(event,${post.id})"
+                >
+
+                    <input
+                        id="comment-${post.id}"
+                        class="comment-input"
+                        placeholder="Adicione um comentário..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        class="comment-submit"
+                        type="submit"
+                    >
+                        Publicar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =========================================================
+   COMMENT
+   ========================================================= */
+
+function renderComment(comment) {
+
+    const user =
+        getUser(comment.userId);
+
+    return `
+
+        <div class="comment">
+
+            <span class="comment-user">
+                ${escapeHTML(user.username)}
+            </span>
+
+            ${escapeHTML(comment.text)}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   LIKE
+   ========================================================= */
+
+function toggleLike(postId) {
+
+    const post =
+        getPost(postId);
+
+    const me =
+        getCurrentUser();
+
+    if (!post || !me) return;
+
+    const index =
+        post.likes.indexOf(me.id);
+
+    if (index >= 0) {
+
+        post.likes.splice(index,1);
+
+    } else {
+
+        post.likes.push(me.id);
+
+        if (post.userId !== me.id) {
+
+            addNotification(
+                post.userId,
+                me.id,
+                "like",
+                postId
+            );
+
+        }
+
+    }
+
+    saveState();
+
+    refreshCurrentPage();
+
+}
+
+
+/* =========================================================
+   COMMENT
+   ========================================================= */
+
+function addComment(event, postId) {
+
+    event.preventDefault();
+
+    const input =
+        $("comment-" + postId);
+
+    if (!input) return;
+
+    const text =
+        input.value.trim();
+
+    if (!text) return;
+
+    const post =
+        getPost(postId);
+
+    const me =
+        getCurrentUser();
+
+    if (!post.comments) {
+        post.comments = [];
+    }
+
+    post.comments.push({
+
+        id: Date.now(),
+
+        userId: me.id,
+
+        text
+
+    });
+
+    if (post.userId !== me.id) {
+
+        addNotification(
+            post.userId,
+            me.id,
+            "comment",
+            postId
+        );
+
+    }
+
+    saveState();
+
+    refreshCurrentPage();
+
+    toast("Comentário publicado!");
+
+}
+
+
+/* =========================================================
+   COMMENT FOCUS
+   ========================================================= */
+
+function focusComment(postId) {
+
+    const element =
+        $("comment-" + postId);
+
+    if (!element) return;
+
+    element.focus();
+
+    element.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =========================================================
+   SAVE POST
+   ========================================================= */
+
+function toggleSave(postId) {
+
+    const index =
+        state.savedPosts.indexOf(postId);
+
+    if (index >= 0) {
+
+        state.savedPosts.splice(index,1);
+
+        toast("Publicação removida dos salvos.");
+
+    } else {
+
+        state.savedPosts.push(postId);
+
+        toast("Publicação salva.");
+
+    }
+
+    saveState();
+
+    refreshCurrentPage();
+
+}
+
+
+/* =========================================================
+   FOLLOW
+   ========================================================= */
+
+function toggleFollow(userId) {
+
+    const me =
+        getCurrentUser();
+
+    const target =
+        getUser(userId);
+
+    if (!me || !target) return;
+
+    if (userId === me.id) {
+
+        toast("Você não pode seguir você mesmo.");
+
+        return;
+
+    }
+
+    const index =
+        me.following.indexOf(userId);
+
+    if (index >= 0) {
+
+        me.following.splice(index,1);
+
+        target.followers =
+            target.followers.filter(
+                id => id !== me.id
+            );
+
+        toast(
+            "Você deixou de seguir @" +
+            target.username
+        );
+
+    } else {
+
+        me.following.push(userId);
+
+        if (!target.followers.includes(me.id)) {
+
+            target.followers.push(me.id);
+
+        }
+
+        addNotification(
+            userId,
+            me.id,
+            "follow"
+        );
+
+        toast(
+            "Você está seguindo @" +
+            target.username
+        );
+
+    }
+
+    saveState();
+
+    refreshCurrentPage();
+
+}
+
+
+/* =========================================================
+   CREATE POST MODAL
+   ========================================================= */
+
+function openCreateModal(type = "photo") {
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Criar publicação
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Tipo
+            </label>
+
+            <select
+                id="createType"
+                class="form-input"
+            >
+
+                <option
+                    value="photo"
+                    ${type === "photo" ? "selected" : ""}
+                >
+                    Foto
+                </option>
+
+                <option
+                    value="video"
+                    ${type === "video" ? "selected" : ""}
+                >
+                    Vídeo
+                </option>
+
+                <option
+                    value="text"
+                    ${type === "text" ? "selected" : ""}
+                >
+                    Publicação de texto
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="imageField"
+            class="form-group"
+        >
+
+            <label class="form-label">
+                URL da imagem ou vídeo
+            </label>
+
+            <input
+                id="createImage"
+                class="form-input"
+                placeholder="https://..."
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Legenda
+            </label>
+
+            <textarea
+                id="createCaption"
+                class="form-textarea"
+                placeholder="Escreva uma legenda..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Localização
+            </label>
+
+            <input
+                id="createLocation"
+                class="form-input"
+                placeholder="Ex.: Curitiba, Brasil"
+            >
+
+        </div>
+
+
+        <button
+            class="modal-button"
+            onclick="createPost()"
+        >
+            Publicar
+        </button>
+
+    `);
+
+}
+
+
+function createPost() {
+
+    const type =
+        $("createType").value;
+
+    const image =
+        $("createImage").value.trim();
+
+    const caption =
+        $("createCaption").value.trim();
+
+    const location =
+        $("createLocation").value.trim();
+
+    if (type !== "text" && !image) {
+
+        toast(
+            "Adicione a URL da imagem."
+        );
+
+        return;
+
+    }
+
+    const post = {
+
+        id: Date.now(),
+
+        userId:
+            state.currentUserId,
+
+        image:
+            type === "text"
+            ? (
+                image ||
+                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+            )
+            : image,
+
+        caption,
+
+        location,
+
+        type,
+
+        likes: [],
+
+        comments: [],
+
+        timestamp: Date.now()
+
+    };
+
+    state.posts.unshift(post);
+
+    saveState();
+
+    closeModal();
+
+    navigate("home");
+
+    toast("Publicação criada!");
+
+}
+
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+function renderProfile(userId) {
+
+    const user =
+        getUser(userId);
+
+    if (!user) {
+
+        navigate("home");
+
+        return;
+
+    }
+
+    const me =
+        getCurrentUser();
+
+    const ownProfile =
+        user.id === me.id;
+
+    const posts =
+        state.posts.filter(
+            post =>
+                post.userId === user.id
+        );
+
+    const following =
+        user.following.length;
+
+    const followers =
+        user.followers.length;
+
+    $("mainContent").innerHTML = `
+
+        <div class="profile-page">
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-photo-wrapper">
+
+                        <img
+                            class="avatar-large"
+                            src="${escapeAttr(user.avatar)}"
+                        >
+
+                        ${
+                            ownProfile
+                            ? `
+                                <button
+                                    class="edit-photo"
+                                    onclick="changeProfilePhoto()"
+                                    title="Alterar foto"
+                                >
+                                    📷
+                                </button>
+                            `
+                            : ""
+                        }
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+                        <div class="profile-line">
+
+                            <h2>
+                                ${escapeHTML(user.username)}
+                            </h2>
+
+                            ${
+                                user.verified
+                                ? "<span>✔️</span>"
+                                : ""
+                            }
+
+                            ${
+                                ownProfile
+                                ? `
+                                    <button
+                                        class="profile-button"
+                                        onclick="openEditProfile()"
+                                    >
+                                        Editar perfil
+                                    </button>
+                                `
+                                : `
+                                    <button
+                                        class="
+                                            profile-button
+                                            ${
+                                                isFollowing(user.id)
+                                                ? ""
+                                                : "primary"
+                                            }
+                                        "
+                                        onclick="toggleFollow(${user.id})"
+                                    >
+                                        ${
+                                            isFollowing(user.id)
+                                            ? "Seguindo"
+                                            : "Seguir"
+                                        }
+                                    </button>
+
+                                    <button
+                                        class="profile-button"
+                                        onclick="startChat(${user.id})"
+                                    >
+                                        Mensagem
+                                    </button>
+                                `
+                            }
+
+                        </div>
+
+
+                        <div class="profile-stats">
+
+                            <span class="profile-stat">
+                                <strong>
+                                    ${posts.length}
+                                </strong>
+                                publicações
+                            </span>
+
+                            <span class="profile-stat">
+                                <strong>
+                                    ${followers}
+                                </strong>
+                                seguidores
+                            </span>
+
+                            <span class="profile-stat">
+                                <strong>
+                                    ${following}
+                                </strong>
+                                seguindo
+                            </span>
+
+                        </div>
+
+
+                        <div class="profile-bio">
+
+                            <strong>
+                                ${escapeHTML(user.name)}
+                            </strong>
+
+                            <br>
+
+                            ${escapeHTML(user.bio || "")}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                style="
+                    display:flex;
+                    justify-content:center;
+                    gap:35px;
+                    border-bottom:1px solid var(--border);
+                    margin-bottom:4px;
+                "
+            >
+
+                <button
+                    style="
+                        border:none;
+                        background:none;
+                        color:var(--text);
+                        padding:15px;
+                        font-weight:700;
+                    "
+                >
+                    ▦ PUBLICAÇÕES
+                </button>
+
+            </div>
+
+
+            ${
+                posts.length
+                ? `
+                    <div class="profile-grid">
+
+                        ${
+                            posts.map(
+                                post => `
+
+                                    <div
+                                        class="profile-grid-item"
+                                        onclick="openPost(${post.id})"
+                                    >
+
+                                        <img
+                                            src="${escapeAttr(post.image)}"
+                                        >
+
+                                        <div class="profile-grid-overlay">
+
+                                            ❤️ ${post.likes.length}
+
+                                            💬 ${
+                                                post.comments.length
+                                            }
+
+                                        </div>
+
+                                    </div>
+
+                                `
+                            ).join("")
+                        }
+
+                    </div>
+                `
+                : renderEmpty(
+                    "📷",
+                    "Este usuário ainda não publicou nada."
+                )
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CHANGE PROFILE PHOTO
+   ========================================================= */
+
+function changeProfilePhoto() {
+
+    const input =
+        document.createElement("input");
+
+    input.type = "file";
+
+    input.accept =
+        "image/*";
+
+    input.onchange =
+        event => {
+
+            const file =
+                event.target.files[0];
+
+            if (!file) return;
+
+            const reader =
+                new FileReader();
+
+            reader.onload =
+                () => {
+
+                    const me =
+                        getCurrentUser();
+
+                    me.avatar =
+                        reader.result;
+
+                    saveState();
+
+                    renderProfile(
+                        me.id
+                    );
+
+                    toast(
+                        "Foto de perfil atualizada!"
+                    );
+
+                };
+
+            reader.readAsDataURL(file);
+
+        };
+
+    input.click();
+
+}
+
+
+/* =========================================================
+   EDIT PROFILE
+   ========================================================= */
+
+function openEditProfile() {
+
+    const me =
+        getCurrentUser();
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Editar perfil
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Nome
+            </label>
+
+            <input
+                id="editName"
+                class="form-input"
+                value="${escapeAttr(me.name)}"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Nome de usuário
+            </label>
+
+            <input
+                id="editUsername"
+                class="form-input"
+                value="${escapeAttr(me.username)}"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Biografia
+            </label>
+
+            <textarea
+                id="editBio"
+                class="form-textarea"
+            >${escapeHTML(me.bio || "")}</textarea>
+
+        </div>
+
+
+        <button
+            class="modal-button"
+            onclick="saveProfile()"
+        >
+            Salvar alterações
+        </button>
+
+    `);
+
+}
+
+
+function saveProfile() {
+
+    const me =
+        getCurrentUser();
+
+    const name =
+        $("editName").value.trim();
+
+    const username =
+        $("editUsername").value.trim().toLowerCase();
+
+    const bio =
+        $("editBio").value.trim();
+
+    if (!name || !username) {
+
+        toast("Nome e usuário são obrigatórios.");
+
+        return;
+
+    }
+
+    const duplicated =
+        state.users.some(
+            user =>
+                user.id !== me.id &&
+                user.username === username
+        );
+
+    if (duplicated) {
+
+        toast("Esse usuário já existe.");
+
+        return;
+
+    }
+
+    me.name = name;
+    me.username = username;
+    me.bio = bio;
+
+    saveState();
+
+    closeModal();
+
+    renderProfile(me.id);
+
+    toast("Perfil atualizado!");
+
+}
+
+
+/* =========================================================
+   EXPLORE
+   ========================================================= */
+
+function renderExplore() {
+
+    const posts =
+        [...state.posts]
+            .sort(
+                () =>
+                    Math.random() - .5
+            );
+
+    $("mainContent").innerHTML = `
+
+        <div
+            style="
+                max-width:900px;
+                margin:auto;
+                padding:0 10px;
+            "
+        >
+
+            <div class="page-title">
+                Explorar
+            </div>
+
+            <div class="explore-grid">
+
+                ${
+                    posts.map(
+                        post => `
+
+                            <div
+                                class="explore-item"
+                                onclick="openPost(${post.id})"
+                            >
+
+                                <img
+                                    src="${escapeAttr(post.image)}"
+                                    loading="lazy"
+                                >
+
+                                <div class="explore-overlay">
+
+                                    ❤️ ${post.likes.length}
+
+                                    💬 ${
+                                        post.comments.length
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        `
+                    ).join("")
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   OPEN POST
+   ========================================================= */
+
+function openPost(postId) {
+
+    const post =
+        getPost(postId);
+
+    if (!post) return;
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Publicação
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        ${renderPost(post)}
+
+    `, true);
+
+}
+
+
+/* =========================================================
+   COMMENTS MODAL
+   ========================================================= */
+
+function openComments(postId) {
+
+    const post =
+        getPost(postId);
+
+    if (!post) return;
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Comentários
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div>
+
+            ${
+                post.comments.length
+                ? post.comments
+                    .map(renderComment)
+                    .join("")
+                : `
+                    <div class="empty">
+                        Nenhum comentário.
+                    </div>
+                `
+            }
+
+        </div>
+
+        <form
+            class="comment-form"
+            style="margin:20px 0 0"
+            onsubmit="addCommentModal(event,${postId})"
+        >
+
+            <input
+                id="modalComment"
+                class="comment-input"
+                placeholder="Escreva um comentário..."
+            >
+
+            <button
+                class="comment-submit"
+            >
+                Publicar
+            </button>
+
+        </form>
+
+    `);
+
+}
+
+
+function addCommentModal(event, postId) {
+
+    event.preventDefault();
+
+    const input =
+        $("modalComment");
+
+    const text =
+        input.value.trim();
+
+    if (!text) return;
+
+    const post =
+        getPost(postId);
+
+    post.comments.push({
+
+        id: Date.now(),
+
+        userId:
+            state.currentUserId,
+
+        text
+
+    });
+
+    saveState();
+
+    openComments(postId);
+
+    toast("Comentário publicado!");
+
+}
+
+
+/* =========================================================
+   OPEN POST MENU
+   ========================================================= */
+
+function openPostMenu(postId) {
+
+    const post =
+        getPost(postId);
+
+    const me =
+        getCurrentUser();
+
+    const isOwner =
+        post.userId === me.id;
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Opções
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <button
+            class="profile-button"
+            style="
+                width:100%;
+                margin-bottom:10px;
+            "
+            onclick="sharePost(${postId});closeModal()"
+        >
+            Compartilhar
+        </button>
+
+        <button
+            class="profile-button"
+            style="
+                width:100%;
+                margin-bottom:10px;
+            "
+            onclick="toggleSave(${postId});closeModal()"
+        >
+            Salvar publicação
+        </button>
+
+        ${
+            isOwner
+            ? `
+                <button
+                    class="profile-button"
+                    style="
+                        width:100%;
+                        color:var(--danger);
+                        margin-bottom:10px;
+                    "
+                    onclick="deletePost(${postId})"
+                >
+                    Excluir publicação
+                </button>
+            `
+            : `
+                <button
+                    class="profile-button"
+                    style="
+                        width:100%;
+                        color:var(--danger);
+                    "
+                    onclick="toast('Publicação denunciada.');closeModal()"
+                >
+                    Denunciar
+                </button>
+            `
+        }
+
+    `);
+
+}
+
+
+/* =========================================================
+   DELETE POST
+   ========================================================= */
+
+function deletePost(postId) {
+
+    const post =
+        getPost(postId);
+
+    if (!post) return;
+
+    if (post.userId !== state.currentUserId) {
+
+        toast("Você não pode excluir esta publicação.");
+
+        return;
+
+    }
+
+    state.posts =
+        state.posts.filter(
+            item =>
+                item.id !== postId
+        );
+
+    state.savedPosts =
+        state.savedPosts.filter(
+            id =>
+                id !== postId
+        );
+
+    saveState();
+
+    closeModal();
+
+    refreshCurrentPage();
+
+    toast("Publicação excluída.");
+
+}
+
+
+/* =========================================================
+   SHARE
+   ========================================================= */
+
+async function sharePost(postId) {
+
+    const post =
+        getPost(postId);
+
+    if (!post) return;
+
+    const url =
+        window.location.href +
+        "#post-" +
+        postId;
+
+    if (
+        navigator.share
+    ) {
+
+        try {
+
+            await navigator.share({
+
+                title:
+                    "Ista Clone",
+
+                text:
+                    post.caption ||
+                    "Confira esta publicação!",
+
+                url
+
+            });
+
+        } catch (error) {}
+
+    } else {
+
+        try {
+
+            await navigator.clipboard.writeText(url);
+
+            toast(
+                "Link copiado!"
+            );
+
+        } catch (error) {
+
+            toast(
+                "Publicação compartilhada!"
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+function addNotification(
+    userId,
+    actorId,
+    type,
+    postId = null
+) {
+
+    state.notifications.unshift({
+
+        id: Date.now() +
+            Math.random(),
+
+        userId,
+
+        actorId,
+
+        type,
+
+        postId,
+
+        timestamp: Date.now()
+
+    });
+
+    state.notifications =
+        state.notifications.slice(0,100);
+
+}
+
+
+function renderNotifications() {
+
+    const me =
+        getCurrentUser();
+
+    const notifications =
+        state.notifications
+            .filter(
+                n =>
+                    n.userId === me.id
+            )
+            .sort(
+                (a,b) =>
+                    b.timestamp -
+                    a.timestamp
+            );
+
+    $("mainContent").innerHTML = `
+
+        <div class="notification-page">
+
+            <div class="page-title">
+                Notificações
+            </div>
+
+            <div
+                style="
+                    background:var(--card);
+                    border:1px solid var(--border);
+                    border-radius:10px;
+                    overflow:hidden;
+                "
+            >
+
+                ${
+                    notifications.length
+                    ? notifications
+                        .map(renderNotification)
+                        .join("")
+                    : renderEmpty(
+                        "❤️",
+                        "Nenhuma notificação ainda."
+                    )
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+    $("notificationDot")
+        .classList.add("hidden");
+
+}
+
+
+function renderNotification(notification) {
+
+    const actor =
+        getUser(
+            notification.actorId
+        );
+
+    let text = "";
+
+    if (
+        notification.type === "like"
+    ) {
+
+        text =
+            "curtiu sua publicação.";
+
+    } else if (
+        notification.type === "comment"
+    ) {
+
+        text =
+            "comentou na sua publicação.";
+
+    } else if (
+        notification.type === "follow"
+    ) {
+
+        text =
+            "começou a seguir você.";
+
+    }
+
+    return `
+
+        <div class="notification-item">
+
+            <img
+                class="avatar-small"
+                src="${escapeAttr(actor.avatar)}"
+                onclick="navigate('user',{userId:${actor.id}})"
+                style="cursor:pointer"
+            >
+
+            <div class="notification-text">
+
+                <b>
+                    ${escapeHTML(actor.username)}
+                </b>
+
+                ${text}
+
+            </div>
+
+            <div class="notification-time">
+                ${timeAgo(notification.timestamp)}
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+
+function getChatKey(a,b) {
+
+    return [a,b]
+        .sort(
+            (x,y) => x-y
+        )
+        .join("-");
+
+}
+
+
+function renderMessages() {
+
+    const me =
+        getCurrentUser();
+
+    const others =
+        state.users.filter(
+            user =>
+                user.id !== me.id
+        );
+
+    if (
+        !activeChatUserId &&
+        others.length
+    ) {
+
+        activeChatUserId =
+            others[0].id;
+
+    }
+
+    $("mainContent").innerHTML = `
+
+        <div class="messages-page">
+
+            <div class="message-users">
+
+                <div class="message-users-title">
+                    Mensagens
+                </div>
+
+                ${
+                    others.map(
+                        user => `
+
+                            <div
+                                class="message-user"
+                                onclick="selectChat(${user.id})"
+                            >
+
+                                <img
+                                    class="avatar"
+                                    src="${escapeAttr(user.avatar)}"
+                                >
+
+                                <div class="message-user-info">
+
+                                    <b>
+                                        ${escapeHTML(user.username)}
+                                    </b>
+
+                                    <div
+                                        style="
+                                            color:var(--muted);
+                                            font-size:12px;
+                                        "
+                                    >
+                                        ${escapeHTML(user.name)}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        `
+                    ).join("")
+                }
+
+            </div>
+
+
+            <div
+                id="chatArea"
+                class="message-chat"
+            ></div>
+
+        </div>
+
+    `;
+
+    renderChat();
+
+}
+
+
+function selectChat(userId) {
+
+    activeChatUserId =
+        userId;
+
+    renderChat();
+
+}
+
+
+function renderChat() {
+
+    const area =
+        $("chatArea");
+
+    if (!area) return;
+
+    const me =
+        getCurrentUser();
+
+    const other =
+        getUser(
+            activeChatUserId
+        );
+
+    if (!other) {
+
+        area.innerHTML = `
+            <div class="empty">
+                Selecione uma conversa.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const key =
+        getChatKey(
+            me.id,
+            other.id
+        );
+
+    const messages =
+        state.messages[key] || [];
+
+    area.innerHTML = `
+
+        <div class="chat-header">
+
+            <img
+                class="avatar-small"
+                src="${escapeAttr(other.avatar)}"
+            >
+
+            <b>
+                ${escapeHTML(other.username)}
+            </b>
+
+        </div>
+
+
+        <div
+            id="chatMessages"
+            class="chat-messages"
+        >
+
+            ${
+                messages.map(
+                    message => `
+
+                        <div
+                            class="
+                                chat-bubble
+                                ${
+                                    message.from === me.id
+                                    ? "me"
+                                    : "them"
+                                }
+                            "
+                        >
+                            ${escapeHTML(message.text)}
+                        </div>
+
+                    `
+                ).join("")
+            }
+
+        </div>
+
+
+        <form
+            class="chat-input-row"
+            onsubmit="sendMessage(event)"
+        >
+
+            <input
+                id="chatInput"
+                class="chat-input"
+                placeholder="Mensagem..."
+                autocomplete="off"
+            >
+
+            <button
+                class="chat-send"
+                type="submit"
+            >
+                ➤
+            </button>
+
+        </form>
+
+    `;
+
+    const messagesElement =
+        $("chatMessages");
+
+    if (messagesElement) {
+
+        messagesElement.scrollTop =
+            messagesElement.scrollHeight;
+
+    }
+
+}
+
+
+function startChat(userId) {
+
+    activeChatUserId =
+        userId;
+
+    navigate("messages");
+
+}
+
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    const input =
+        $("chatInput");
+
+    const text =
+        input.value.trim();
+
+    if (!text) return;
+
+    const me =
+        getCurrentUser();
+
+    const key =
+        getChatKey(
+            me.id,
+            activeChatUserId
+        );
+
+    if (!state.messages[key]) {
+
+        state.messages[key] = [];
+
+    }
+
+    state.messages[key].push({
+
+        from: me.id,
+
+        text,
+
+        timestamp: Date.now()
+
+    });
+
+    saveState();
+
+    renderChat();
+
+}
+
+
+/* =========================================================
+   SAVED
+   ========================================================= */
+
+function renderSaved() {
+
+    const posts =
+        state.savedPosts
+            .map(
+                id => getPost(id)
+            )
+            .filter(Boolean);
+
+    $("mainContent").innerHTML = `
+
+        <div
+            style="
+                max-width:650px;
+                margin:auto;
+            "
+        >
+
+            <div class="page-title">
+                Publicações salvas
+            </div>
+
+            ${
+                posts.length
+                ? posts.map(renderPost).join("")
+                : renderEmpty(
+                    "🔖",
+                    "Você ainda não salvou nenhuma publicação."
+                )
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+
+function renderSettings() {
+
+    $("mainContent").innerHTML = `
+
+        <div
+            style="
+                max-width:650px;
+                margin:auto;
+            "
+        >
+
+            <div class="page-title">
+                Configurações
+            </div>
+
+
+            <div
+                class="profile-card"
+                style="padding:0"
+            >
+
+                <button
+                    class="create-tool"
+                    style="
+                        width:100%;
+                        text-align:left;
+                        padding:18px;
+                        border-bottom:1px solid var(--border);
+                    "
+                    onclick="toggleTheme()"
+                >
+                    🌙 Alternar tema
+                </button>
+
+
+                <button
+                    class="create-tool"
+                    style="
+                        width:100%;
+                        text-align:left;
+                        padding:18px;
+                        border-bottom:1px solid var(--border);
+                    "
+                    onclick="navigate('saved')"
+                >
+                    🔖 Publicações salvas
+                </button>
+
+
+                <button
+                    class="create-tool"
+                    style="
+                        width:100%;
+                        text-align:left;
+                        padding:18px;
+                        color:var(--danger);
+                    "
+                    onclick="logout()"
+                >
+                    🚪 Sair da conta
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+function searchUsers(query) {
+
+    query =
+        query.trim().toLowerCase();
+
+    if (!query) {
+
+        return;
+
+    }
+
+    const users =
+        state.users.filter(
+            user =>
+                user.username
+                    .toLowerCase()
+                    .includes(query)
+                ||
+                user.name
+                    .toLowerCase()
+                    .includes(query)
+        );
+
+    $("mainContent").innerHTML = `
+
+        <div
+            style="
+                max-width:650px;
+                margin:auto;
+            "
+        >
+
+            <div class="page-title">
+                Resultados
+            </div>
+
+            ${
+                users.length
+                ? users.map(
+                    user => `
+
+                        <div
+                            class="profile-card"
+                            style="
+                                display:flex;
+                                align-items:center;
+                                gap:15px;
+                                padding:15px;
+                                cursor:pointer;
+                            "
+                            onclick="navigate('user',{userId:${user.id}})"
+                        >
+
+                            <img
+                                class="avatar"
+                                src="${escapeAttr(user.avatar)}"
+                            >
+
+                            <div style="flex:1">
+
+                                <b>
+                                    ${escapeHTML(user.username)}
+                                </b>
+
+                                <div
+                                    style="
+                                        color:var(--muted);
+                                        font-size:13px;
+                                    "
+                                >
+                                    ${escapeHTML(user.name)}
+                                </div>
+
+                            </div>
+
+                            ${
+                                user.id !== state.currentUserId
+                                ? `
+                                    <button
+                                        class="
+                                            profile-button
+                                            ${
+                                                isFollowing(user.id)
+                                                ? ""
+                                                : "primary"
+                                            }
+                                        "
+                                        onclick="
+                                            event.stopPropagation();
+                                            toggleFollow(${user.id})
+                                        "
+                                    >
+                                        ${
+                                            isFollowing(user.id)
+                                            ? "Seguindo"
+                                            : "Seguir"
+                                        }
+                                    </button>
+                                `
+                                : ""
+                            }
+
+                        </div>
+
+                    `
+                ).join("")
+                : renderEmpty(
+                    "🔍",
+                    "Nenhum usuário encontrado."
+                )
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   STORY
+   ========================================================= */
+
+function openStory(userId) {
+
+    const user =
+        getUser(userId);
+
+    if (!user) return;
+
+    const userPosts =
+        state.posts.filter(
+            post =>
+                post.userId === userId
+        );
+
+    const post =
+        userPosts[0];
+
+    if (!post) {
+
+        showModal(`
+
+            <div class="modal-header">
+
+                <h2>
+                    Story
+                </h2>
+
+                <button
+                    class="modal-close"
+                    onclick="closeModal()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <div class="empty">
+
+                <img
+                    class="avatar-large"
+                    src="${escapeAttr(user.avatar)}"
+                    style="margin-bottom:15px"
+                >
+
+                <h3>
+                    @${escapeHTML(user.username)}
+                </h3>
+
+                <p style="margin-top:8px">
+                    Este usuário ainda não publicou stories.
+                </p>
+
+            </div>
+
+        `);
+
+        return;
+
+    }
+
+    showModal(`
+
+        <div
+            style="
+                background:#000;
+                border-radius:10px;
+                overflow:hidden;
+                position:relative;
+            "
+        >
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+                style="
+                    position:absolute;
+                    right:10px;
+                    top:10px;
+                    z-index:2;
+                    background:#fff;
+                "
+            >
+                ×
+            </button>
+
+            <img
+                src="${escapeAttr(post.image)}"
+                style="
+                    display:block;
+                    width:100%;
+                    max-height:75vh;
+                    object-fit:contain;
+                "
+            >
+
+        </div>
+
+    `);
+
+}
+
+
+/* =========================================================
+   THEME
+   ========================================================= */
+
+function applyTheme() {
+
+    if (state.theme === "dark") {
+
+        document.body.classList.add("dark");
+
+    } else {
+
+        document.body.classList.remove("dark");
+
+    }
+
+}
+
+
+function toggleTheme() {
+
+    state.theme =
+        state.theme === "dark"
+        ? "light"
+        : "dark";
+
+    saveState();
+
+    applyTheme();
+
+    toast(
+        state.theme === "dark"
+        ? "Tema escuro ativado."
+        : "Tema claro ativado."
+    );
+
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+function showModal(
+    html,
+    large = false
+) {
+
+    const backdrop =
+        $("modalBackdrop");
+
+    const content =
+        $("modalContent");
+
+    content.className =
+        "modal" +
+        (
+            large
+            ? " large"
+            : ""
+        );
+
+    content.innerHTML =
+        html;
+
+    backdrop.classList.remove(
+        "hidden"
+    );
+
+    document.body.classList.add(
+        "no-scroll"
+    );
+
+}
+
+
+function closeModal() {
+
+    $("modalBackdrop")
+        .classList.add("hidden");
+
+    document.body.classList.remove(
+        "no-scroll"
+    );
+
+}
+
+
+function closeModalOutside(event) {
+
+    if (
+        event.target ===
+        $("modalBackdrop")
+    ) {
+
+        closeModal();
+
+    }
+
+}
+
+
+/* =========================================================
+   REFRESH
+   ========================================================= */
+
+function refreshCurrentPage() {
+
+    const page =
+        getCurrentPage();
+
+    if (
+        page === "profile"
+    ) {
+
+        navigate(
+            "profile"
+        );
+
+    } else {
+
+        navigate("home");
+
+    }
+
+}
+
+
+function getCurrentPage() {
+
+    const title =
+        $("mainContent")
+            ?.innerText
+            ?.toLowerCase() || "";
+
+    if (
+        title.includes("configurações")
+    ) {
+
+        return "settings";
+
+    }
+
+    return "home";
+
+}
+
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+function renderEmpty(
+    icon,
+    text
+) {
+
+    return `
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                ${icon}
+            </div>
+
+            <div>
+                ${escapeHTML(text)}
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+function toast(message) {
+
+    const container =
+        $("toastContainer");
+
+    const element =
+        document.createElement("div");
+
+    element.className =
+        "toast";
+
+    element.textContent =
+        message;
+
+    container.appendChild(
+        element
+    );
+
+    setTimeout(
+        () => {
+
+            element.remove();
+
+        },
+        2500
+    );
+
+}
+
+
+/* =========================================================
+   TIME
+   ========================================================= */
+
+function timeAgo(timestamp) {
+
+    const seconds =
+        Math.floor(
+            (Date.now() - timestamp) / 1000
+        );
+
+    if (seconds < 60) {
+
+        return "agora";
+
+    }
+
+    const minutes =
+        Math.floor(
+            seconds / 60
+        );
+
+    if (minutes < 60) {
+
+        return minutes + " min";
+
+    }
+
+    const hours =
+        Math.floor(
+            minutes / 60
+        );
+
+    if (hours < 24) {
+
+        return hours + " h";
+
+    }
+
+    const days =
+        Math.floor(
+            hours / 24
+        );
+
+    return days + " d";
+
+}
+
+
+/* =========================================================
+   ESCAPE
+   ========================================================= */
+
+function escapeHTML(value) {
+
+    return String(
+        value ?? ""
+    )
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+function escapeAttr(value) {
+
+    return escapeHTML(value);
+
+}
+
+
+/* =========================================================
+   PROFILE PHOTO EVENT
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   POST CREATION FROM FILE
+   ========================================================= */
+
+function createPostFromFile() {
+
+    const input =
+        document.createElement("input");
+
+    input.type = "file";
+
+    input.accept =
+        "image/*";
+
+    input.onchange =
+        event => {
+
+            const file =
+                event.target.files[0];
+
+            if (!file) return;
+
+            const reader =
+                new FileReader();
+
+            reader.onload =
+                () => {
+
+                    const caption =
+                        prompt(
+                            "Escreva uma legenda:"
+                        ) || "";
+
+                    state.posts.unshift({
+
+                        id: Date.now(),
+
+                        userId:
+                            state.currentUserId,
+
+                        image:
+                            reader.result,
+
+                        caption,
+
+                        location: "",
+
+                        type: "photo",
+
+                        likes: [],
+
+                        comments: [],
+
+                        timestamp: Date.now()
+
+                    });
+
+                    saveState();
+
+                    navigate("home");
+
+                    toast(
+                        "Foto publicada!"
+                    );
+
+                };
+
+            reader.readAsDataURL(file);
+
+        };
+
+    input.click();
+
+}
+
+
+/* =========================================================
+   GLOBAL KEYBOARD
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.ctrlKey &&
+            event.key.toLowerCase() === "k"
+        ) {
+
+            event.preventDefault();
+
+            $("globalSearch").focus();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   AUTO LOGIN
+   ========================================================= */
+
+loadState();
+
+if (
+    state.currentUserId &&
+    state.users.some(
+        user =>
+            user.id === state.currentUserId
+    )
+) {
+
+    startApp();
+
+} else {
+
+    $("authScreen")
+        .classList.remove("hidden");
+
+}
+
+
+/* =========================================================
+   DEMO DATA CHECK
+   ========================================================= */
+
+if (!Array.isArray(state.users)) {
+
+    state =
+        createInitialData();
+
+    saveState();
+
+}
+
+
+/* =========================================================
+   EXTRA PROFILE MENU
+   ========================================================= */
+
+function openProfileMenu() {
+
+    const me =
+        getCurrentUser();
+
+    showModal(`
+
+        <div class="modal-header">
+
+            <h2>
+                Conta
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <button
+            class="create-tool"
+            style="
+                width:100%;
+                text-align:left;
+                padding:15px;
+            "
+            onclick="
+                closeModal();
+                navigate('profile')
+            "
+        >
+            👤 Meu perfil
+        </button>
+
+
+        <button
+            class="create-tool"
+            style="
+                width:100%;
+                text-align:left;
+                padding:15px;
+            "
+            onclick="
+                closeModal();
+                navigate('saved')
+            "
+        >
+            🔖 Salvos
+        </button>
+
+
+        <button
+            class="create-tool"
+            style="
+                width:100%;
+                text-align:left;
+                padding:15px;
+            "
+            onclick="
+                closeModal();
+                navigate('settings')
+            "
+        >
+            ⚙️ Configurações
+        </button>
+
+
+        <button
+            class="create-tool"
+            style="
+                width:100%;
+                text-align:left;
+                padding:15px;
+                color:var(--danger);
+            "
+            onclick="
+                closeModal();
+                logout()
+            "
+        >
+            🚪 Sair
+        </button>
+
+    `);
+
+}
+
+
+/* =========================================================
+   DOUBLE CLICK LIKE
+   ========================================================= */
+
+document.addEventListener(
+    "dblclick",
+    event => {
+
+        const image =
+            event.target.closest(
+                ".post-image"
+            );
+
+        if (!image) return;
+
+        const article =
+            image.closest(
+                ".post"
+            );
+
+        if (!article) return;
+
+        const id =
+            Number(
+                article.id.replace(
+                    "post-",
+                    ""
+                )
+            );
+
+        const post =
+            getPost(id);
+
+        if (!post) return;
+
+        const me =
+            getCurrentUser();
+
+        if (
+            !post.likes.includes(me.id)
+        ) {
+
+            post.likes.push(
+                me.id
+            );
+
+            saveState();
+
+            refreshCurrentPage();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   END
+   ========================================================= */
+</script>
+
+</body>
+</html>
